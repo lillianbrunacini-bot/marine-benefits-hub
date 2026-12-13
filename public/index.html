@@ -684,7 +684,7 @@ html,body{min-height:100%;font-family:'Plus Jakarta Sans',sans-serif;background:
       <span id="h-name" style="display:none"></span>
       <span id="h-meta" style="display:none"></span>
       <span id="h-pay" style="display:none"></span>
-      <div class="alert"><div class="a-dot"></div><div class="a-txt"><strong>2026 rates are in effect.</strong> Pay and BAH updated January 1st. Tap the AI tab if you have questions about anything.</div></div>
+      <div class="alert"><div class="a-dot"></div><div class="a-txt" id="rates-banner"><strong>2026 rates are in effect.</strong> Pay and BAH updated January 1st. Tap the AI tab if you have questions about anything.</div></div>
 
       <div class="card" style="margin-bottom:20px;">
         <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;gap:12px;">
@@ -1483,14 +1483,14 @@ html,body{min-height:100%;font-family:'Plus Jakarta Sans',sans-serif;background:
     <div class="panel" id="p-va">
       <div class="disclaimer">Data reflects 2026 official rates. Always verify current figures with your command or at dfas.mil.</div>
       <div class="ib"><div class="ib-t">Start documenting injuries now, not later</div><div class="ib-b">VA disability is based on proving a service connection. Every injury, exposure, or medical issue you document while on active duty makes a future claim stronger. Don't wait until you're separating.</div></div>
-      <div class="card"><div class="ch"><div class="ct"><div class="ct-t">VA disability pay (2026)</div><div class="ct-d">Tax-free monthly payment based on your disability rating</div></div></div><div class="div"></div>
+      <div class="card"><div class="ch"><div class="ct"><div class="ct-t">VA disability pay (Dec 2026)</div><div class="ct-d">Tax-free monthly payment based on your disability rating, veteran alone, rates effective Dec 1, 2026</div></div></div><div class="div"></div>
         <div class="rows">
-          <div class="row"><span class="rl">10% rating</span><span class="rv">$175.51 / mo</span></div>
-          <div class="row"><span class="rl">20% rating</span><span class="rv">$346.95 / mo</span></div>
-          <div class="row"><span class="rl">30% rating</span><span class="rv">$537.42 / mo</span></div>
-          <div class="row"><span class="rl">50% rating</span><span class="rv">$1,102.04 / mo</span></div>
-          <div class="row"><span class="rl">70% rating</span><span class="rv">$1,759.19 / mo</span></div>
-          <div class="row"><span class="rl">100% rating</span><span class="rv g">$3,831.30 / mo</span></div>
+          <div class="row"><span class="rl">10% rating</span><span class="rv">$186.92 / mo</span></div>
+          <div class="row"><span class="rl">20% rating</span><span class="rv">$369.50 / mo</span></div>
+          <div class="row"><span class="rl">30% rating</span><span class="rv">$572.36 / mo</span></div>
+          <div class="row"><span class="rl">50% rating</span><span class="rv">$1,173.68 / mo</span></div>
+          <div class="row"><span class="rl">70% rating</span><span class="rv">$1,873.55 / mo</span></div>
+          <div class="row"><span class="rl">100% rating</span><span class="rv g">$4,080.37 / mo</span></div>
         </div>
       </div>
       <div class="ib"><div class="ib-t">PACT Act &mdash; burn pit exposure</div><div class="ib-b">If you were near burn pits or had toxic exposures, file a claim under the PACT Act. The burden of proof has flipped &mdash; the VA now has to prove you're NOT eligible. Always worth filing.</div></div>
@@ -1743,37 +1743,39 @@ html,body{min-height:100%;font-family:'Plus Jakarta Sans',sans-serif;background:
   </div><!-- /content -->
 
 <script>
+// 2026 monthly basic pay (3.8% raise, eff. 1 Jan 2026). null = grade not reached at that YOS.
 const PAY={
 'E-1':[2407,2407,2407,2407,2407,2407,2407,2407,2407,2407,2407,2407],
 'E-2':[2698,2698,2698,2698,2698,2698,2698,2698,2698,2698,2698,2698],
-'E-3':[2836,2836,2836,2836,2836,2836,2836,2836,2836,2836,2836,2836],
-'E-4':[3146,3146,3146,3146,3146,3146,3146,3146,3146,3146,3146,3146],
-'E-5':[3343,3516,3516,3609,3785,3785,3785,3785,3785,3785,3785,3785],
-'E-6':[3653,3791,3865,3960,4107,4229,4307,4307,4307,4307,4307,4307],
-'E-7':[4221,4609,4686,4686,4801,4929,5149,5311,5390,5390,5390,5390],
-'E-8':[5068,5068,5163,5163,5275,5378,5594,5713,5921,6032,6032,6032],
-'E-9':[6199,6199,6199,6199,6199,6354,6560,6751,6940,7241,7519,7716],
-'W-1':[3706,3968,4094,4221,4441,4620,4800,4980,5158,5337,5518,5697],
-'W-2':[4241,4507,4618,4727,4956,5182,5409,5637,5862,6090,6317,6544],
-'W-3':[4796,5063,5192,5321,5561,5799,6041,6283,6524,6764,7005,7247],
-'W-4':[5356,5628,5757,5889,6141,6397,6650,6906,7158,7413,7666,7920],
-'W-5':[6294,6294,6294,6294,7046,7046,7536,7536,7536,7536,7536,7536],
-'O-1':[4150,4320,5026,5026,5026,5026,5026,5026,5026,5026,5026,5026],
-'O-2':[4782,5446,6272,6484,6618,6618,6618,6618,6618,6618,6618,6618],
-'O-3':[5535,6273,6771,7383,7737,8125,8376,8788,9004,9004,9004,9004],
-'O-4':[6294,7286,7773,7881,8332,8816,9419,9888,10214,10402,10510,10510],
-'O-5':[7295,8219,8787,8894,9250,9462,9929,10272,10714,11392,11714,12033],
+'E-3':[2837,3015,3198,3198,3198,3198,3198,3198,3198,3198,3198,3198],
+'E-4':[3142,3303,3482,3659,3815,3815,3815,3815,3815,3815,3815,3815],
+'E-5':[3343,3598,3776,3947,4110,4300,4395,4422,4422,4422,4422,4422],
+'E-6':[3401,3743,3908,4069,4236,4613,4759,5043,5130,5194,5268,5268],
+'E-7':[3932,4291,4456,4673,4844,5136,5300,5592,5835,6001,6177,6246],
+'E-8':[null,null,null,null,null,5657,5907,6062,6247,6448,6811,6995],
+'E-9':[null,null,null,null,null,null,6910,7067,7264,7496,7731,8105],
+'W-1':[4057,4494,4611,4859,5152,5584,5786,6069,6347,6565,6766,7010],
+'W-2':[4622,5059,5193,5286,5585,6051,6282,6510,6788,7005,7201,7437],
+'W-3':[5223,5440,5664,5737,5971,6431,6911,7136,7398,7666,8150,8477],
+'W-4':[5720,6152,6329,6502,6802,7098,7398,7848,8244,8620,8928,9229],
+'W-5':[null,null,null,null,null,null,null,null,null,null,null,10170],
+'O-1':[4150,4320,5222,5222,5222,5222,5222,5222,5222,5222,5222,5222],
+'O-2':[4782,5446,6273,6485,6618,6618,6618,6618,6618,6618,6618,6618],
+'O-3':[5534,6274,6770,7383,7737,8125,8376,8788,9004,9004,9004,9004],
+'O-4':[6295,7286,7773,7881,8332,8816,9420,9888,10214,10402,10510,10510],
+'O-5':[7295,8218,8787,8894,9250,9461,9928,10272,10715,11391,11714,12033],
 'O-6':[8751,9614,10245,10245,10284,10725,10784,10784,11396,12480,13115,13751],
-'O-7':[11541,11541,11541,11541,11541,11541,11541,12142,12480,12823,13115,13751],
-'O-8':[13888,14344,14645,14730,15107,15736,15882,16480,16652,17166,18598,18598]};
+'O-7':[11540,12076,12324,12522,12879,13232,13639,14046,14454,15735,16818,16818],
+'O-8':[13888,14344,14646,14729,15107,15735,15882,16480,16652,17167,17912,18598]};
 const YOS_IDX=[0,2,3,4,6,8,10,12,14,16,18,20];
-const BAH={
+// 2026 BAH (eff. 1 Jan 2026)
+const BAH_2026={
 'pendleton':{'E-1':2739,'E-2':2739,'E-3':2739,'E-4':2739,'E-5':3093,'E-6':3324,'E-7':3642,'E-8':4056,'E-9':4182,'W-1':3513,'W-2':4053,'W-3':4197,'W-4':4416,'O-1':3285,'O-2':3855,'O-3':4239,'O-4':4494,'O-5':4548,'O-6':4641},
 'pendleton_d':{'E-1':3627,'E-2':3627,'E-3':3627,'E-4':3627,'E-5':3963,'E-6':4398,'E-7':4494,'E-8':4596,'E-9':4779,'W-1':4419,'W-2':4536,'W-3':4662,'W-4':4824,'O-1':4023,'O-2':4395,'O-3':4659,'O-4':5085,'O-5':5391,'O-6':5439},
 '29palms':{'E-1':1755,'E-2':1755,'E-3':1755,'E-4':1755,'E-5':1782,'E-6':1914,'E-7':1986,'E-8':2097,'E-9':2265,'W-1':1929,'W-2':2094,'W-3':2286,'W-4':2571,'O-1':1809,'O-2':1989,'O-3':2343,'O-4':2646,'O-5':2703,'O-6':2796},
 '29palms_d':{'E-1':1896,'E-2':1896,'E-3':1896,'E-4':1896,'E-5':1980,'E-6':2550,'E-7':2649,'E-8':2751,'E-9':2892,'W-1':2571,'W-2':2688,'W-3':2817,'W-4':2919,'O-1':2052,'O-2':2544,'O-3':2814,'O-4':3090,'O-5':3291,'O-6':3318},
-'quantico':{'E-1':2109,'E-2':2109,'E-3':2109,'E-4':2109,'E-5':2361,'E-6':2523,'E-7':2739,'E-8':3006,'E-9':3060,'W-1':2661,'W-2':3003,'W-3':3072,'W-4':3180,'O-1':2499,'O-2':3171,'O-3':3384,'O-4':3795,'O-5':3897,'O-6':3939},
-'quantico_d':{'E-1':2730,'E-2':2730,'E-3':2730,'E-4':2730,'E-5':2955,'E-6':3174,'E-7':3228,'E-8':3288,'E-9':3444,'W-1':3192,'W-2':3252,'W-3':3330,'W-4':3489,'O-1':2991,'O-2':3822,'O-3':4080,'O-4':4572,'O-5':4695,'O-6':4749},
+'quantico':{'E-1':2109,'E-2':2109,'E-3':2109,'E-4':2109,'E-5':2361,'E-6':2523,'E-7':2739,'E-8':3006,'E-9':3060,'W-1':2661,'W-2':3003,'W-3':3072,'W-4':3180,'O-1':2499,'O-2':2883,'O-3':3090,'O-4':3222,'O-5':3252,'O-6':3306},
+'quantico_d':{'E-1':2730,'E-2':2730,'E-3':2730,'E-4':2730,'E-5':2955,'E-6':3174,'E-7':3228,'E-8':3288,'E-9':3444,'W-1':3192,'W-2':3252,'W-3':3330,'W-4':3489,'O-1':2991,'O-2':3171,'O-3':3327,'O-4':3753,'O-5':4065,'O-6':4098},
 'lejeune':{'E-1':1323,'E-2':1323,'E-3':1323,'E-4':1323,'E-5':1476,'E-6':1569,'E-7':1593,'E-8':1662,'E-9':1761,'W-1':1590,'W-2':1659,'W-3':1776,'W-4':1950,'O-1':1566,'O-2':1596,'O-3':1809,'O-4':1989,'O-5':2016,'O-6':2064},
 'lejeune_d':{'E-1':1578,'E-2':1578,'E-3':1578,'E-4':1578,'E-5':1584,'E-6':1944,'E-7':1995,'E-8':2049,'E-9':2160,'W-1':1962,'W-2':2016,'W-3':2088,'W-4':2187,'O-1':1635,'O-2':1941,'O-3':2085,'O-4':2355,'O-5':2553,'O-6':2571},
 'miramar':{'E-1':2763,'E-2':2763,'E-3':2763,'E-4':2763,'E-5':3147,'E-6':3387,'E-7':3678,'E-8':4065,'E-9':4188,'W-1':3564,'W-2':4062,'W-3':4206,'W-4':4410,'O-1':3351,'O-2':3873,'O-3':4248,'O-4':4440,'O-5':4458,'O-6':4494},
@@ -1781,6 +1783,24 @@ const BAH={
 'hawaii':{'E-1':2598,'E-2':2598,'E-3':2598,'E-4':2598,'E-5':2856,'E-6':3036,'E-7':3348,'E-8':3720,'E-9':3783,'W-1':3222,'W-2':3717,'W-3':3795,'W-4':3951,'O-1':2997,'O-2':3555,'O-3':3819,'O-4':4110,'O-5':4224,'O-6':4413},
 'hawaii_d':{'E-1':3333,'E-2':3333,'E-3':3333,'E-4':3333,'E-5':3663,'E-6':3912,'E-7':4098,'E-8':4302,'E-9':4518,'W-1':3930,'W-2':4182,'W-3':4434,'W-4':4551,'O-1':3702,'O-2':3909,'O-3':4428,'O-4':4737,'O-5':4959,'O-6':5001},
 };
+// 2027 BAH (eff. 1 Jan 2027, DTMO). O-8 gets the O-7 rate.
+const BAH_2027={
+'pendleton':{'E-1':2730,'E-2':2730,'E-3':2730,'E-4':2730,'E-5':3039,'E-6':3255,'E-7':3582,'E-8':4011,'E-9':4131,'W-1':3447,'W-2':4008,'W-3':4146,'W-4':4359,'W-5':4461,'O-1':3204,'O-2':3804,'O-3':4188,'O-4':4437,'O-5':4491,'O-6':4584,'O-7':4665,'O-8':4665},
+'pendleton_d':{'E-1':3564,'E-2':3564,'E-3':3564,'E-4':3564,'E-5':3921,'E-6':4344,'E-7':4437,'E-8':4542,'E-9':4725,'W-1':4362,'W-2':4482,'W-3':4608,'W-4':4767,'W-5':4965,'O-1':3978,'O-2':4341,'O-3':4605,'O-4':5031,'O-5':5340,'O-6':5388,'O-7':5430,'O-8':5430},
+'29palms':{'E-1':1899,'E-2':1899,'E-3':1899,'E-4':1899,'E-5':1938,'E-6':1971,'E-7':2004,'E-8':2112,'E-9':2259,'W-1':2001,'W-2':2109,'W-3':2280,'W-4':2520,'W-5':2574,'O-1':1968,'O-2':2007,'O-3':2328,'O-4':2559,'O-5':2586,'O-6':2631,'O-7':2676,'O-8':2676},
+'29palms_d':{'E-1':1989,'E-2':1989,'E-3':1989,'E-4':1989,'E-5':2007,'E-6':2514,'E-7':2565,'E-8':2619,'E-9':2748,'W-1':2532,'W-2':2589,'W-3':2658,'W-4':2781,'W-5':2937,'O-1':2073,'O-2':2511,'O-3':2655,'O-4':2988,'O-5':3231,'O-6':3255,'O-7':3279,'O-8':3279},
+'quantico':{'E-1':2106,'E-2':2106,'E-3':2106,'E-4':2106,'E-5':2361,'E-6':2523,'E-7':2739,'E-8':3003,'E-9':3057,'W-1':2661,'W-2':3000,'W-3':3069,'W-4':3177,'W-5':3237,'O-1':2499,'O-2':2880,'O-3':3087,'O-4':3219,'O-5':3249,'O-6':3300,'O-7':3357,'O-8':3357},
+'quantico_d':{'E-1':2727,'E-2':2727,'E-3':2727,'E-4':2727,'E-5':2952,'E-6':3174,'E-7':3225,'E-8':3285,'E-9':3441,'W-1':3189,'W-2':3252,'W-3':3327,'W-4':3486,'W-5':3684,'O-1':2988,'O-2':3171,'O-3':3324,'O-4':3750,'O-5':4062,'O-6':4095,'O-7':4125,'O-8':4125},
+'lejeune':{'E-1':1398,'E-2':1398,'E-3':1398,'E-4':1398,'E-5':1551,'E-6':1644,'E-7':1683,'E-8':1782,'E-9':1887,'W-1':1680,'W-2':1779,'W-3':1899,'W-4':2085,'W-5':2163,'O-1':1641,'O-2':1698,'O-3':1935,'O-4':2142,'O-5':2184,'O-6':2253,'O-7':2289,'O-8':2289},
+'lejeune_d':{'E-1':1671,'E-2':1671,'E-3':1671,'E-4':1671,'E-5':1704,'E-6':2073,'E-7':2145,'E-8':2226,'E-9':2352,'W-1':2091,'W-2':2181,'W-3':2277,'W-4':2379,'W-5':2508,'O-1':1755,'O-2':2070,'O-3':2274,'O-4':2547,'O-5':2748,'O-6':2766,'O-7':2784,'O-8':2784},
+'miramar':{'E-1':2772,'E-2':2772,'E-3':2772,'E-4':2772,'E-5':3087,'E-6':3327,'E-7':3618,'E-8':4047,'E-9':4191,'W-1':3489,'W-2':4044,'W-3':4209,'W-4':4437,'W-5':4467,'O-1':3258,'O-2':3834,'O-3':4257,'O-4':4455,'O-5':4470,'O-6':4482,'O-7':4563,'O-8':4563},
+'miramar_d':{'E-1':3600,'E-2':3600,'E-3':3600,'E-4':3600,'E-5':3945,'E-6':4440,'E-7':4464,'E-8':4491,'E-9':4668,'W-1':4458,'W-2':4476,'W-3':4512,'W-4':4725,'W-5':4992,'O-1':4011,'O-2':4437,'O-3':4509,'O-4':5085,'O-5':5505,'O-6':5553,'O-7':5598,'O-8':5598},
+'hawaii':{'E-1':2709,'E-2':2709,'E-3':2709,'E-4':2709,'E-5':2991,'E-6':3174,'E-7':3438,'E-8':3774,'E-9':3864,'W-1':3336,'W-2':3771,'W-3':3876,'W-4':4068,'W-5':4254,'O-1':3141,'O-2':3612,'O-3':3909,'O-4':4221,'O-5':4332,'O-6':4512,'O-7':4593,'O-8':4593},
+'hawaii_d':{'E-1':3423,'E-2':3423,'E-3':3423,'E-4':3423,'E-5':3705,'E-6':4032,'E-7':4212,'E-8':4410,'E-9':4638,'W-1':4050,'W-2':4293,'W-3':4536,'W-4':4677,'W-5':4851,'O-1':3750,'O-2':4029,'O-3':4530,'O-4':4908,'O-5':5178,'O-6':5223,'O-7':5265,'O-8':5265},
+};
+// Switches to 2027 rates automatically on 1 Jan 2027 (visitor's local date).
+const BAH_YEAR=(new Date()>=new Date(2027,0,1))?2027:2026;
+const BAH=BAH_YEAR===2027?BAH_2027:BAH_2026;
 const STATION_MAP={
   'pendleton':['pendleton','camp pendleton','yuma','mcas yuma'],
   '29palms':['29 palms','twentynine palms','29palms','stumps','mcagcc'],
@@ -1796,12 +1816,13 @@ let P={},msgs=[];
 P={grade:'',yos:0,living:'offbase',station:'',depcount:0};
 
 function getPayIdx(y){for(let i=YOS_IDX.length-1;i>=0;i--){if(y>=YOS_IDX[i])return i;}return 0;}
-function getBasePay(g,y){const a=PAY[g];if(!a)return 2000;return a[getPayIdx(parseInt(y)||0)]||a[0];}
+function getBasePay(g,y){const a=PAY[g];if(!a)return 2000;return a[getPayIdx(parseInt(y)||0)]||a.find(function(v){return v;});}
 function resolveStation(s){const sl=s.toLowerCase();for(const[k,a]of Object.entries(STATION_MAP)){if(a.some(x=>sl.includes(x)))return k;}return null;}
 function getBAH(g,living,depcount,stKey){if(living==='barracks')return 0;if(!stKey||stKey==='okinawa')return null;const t=BAH[depcount>0?stKey+'_d':stKey];return t?t[g]||null:null;}
 function fmt(n){return'$'+Math.round(n).toLocaleString();}
 
-function buildUI(){const{grade,yos,living,station}=P,isO=grade.startsWith('O')||grade.startsWith('W'),bp=getBasePay(grade,yos),stKey=resolveStation(station),bah=getBAH(grade,living,P.depcount,stKey),bas=isO?BAS.officer:BAS.enlisted,bahKnown=bah!==null&&living!=='barracks',total=bp+(bahKnown?bah:0)+bas;document.getElementById('ava').textContent=grade;document.getElementById('h-name').textContent=grade+' \u2014 Marine';document.getElementById('h-meta').textContent=station+(living==='barracks'?' \u00b7 barracks':P.depcount>0?' \u00b7 '+P.depcount+' dependent'+(P.depcount!==1?'s':''):' \u00b7 no dependents');document.getElementById('h-pay').textContent=fmt(total)+(bahKnown?'':'+');document.getElementById('ov-profile-grade').textContent=grade+' · '+yos+' yrs';document.getElementById('ov-profile-station').textContent=station;document.getElementById('ov-profile-deps').textContent=living==='barracks'?'Barracks · no BAH':P.depcount>0?P.depcount+' dependent'+(P.depcount!==1?'s':''):'No dependents';var hLbl=stKey==='okinawa'?'OHA (Overseas Housing Allowance)':'BAH';const html='<div class="row"><span class="rl">Base pay ('+grade+', '+yos+' yrs)</span><span class="rv g">'+fmt(bp)+'/mo</span></div>'+(living==='barracks'?'<div class="row"><span class="rl">'+hLbl+'</span><span class="rv dim">Waived (barracks)</span></div>':bahKnown?'<div class="row"><span class="rl">'+hLbl+' ('+station+')</span><span class="rv g">'+fmt(bah)+'/mo \u2014 tax-free</span></div>':'<div class="row"><span class="rl">'+hLbl+' ('+station+')</span><span class="rv dim">Look up at DTMO.mil</span></div>')+'<div class="row"><span class="rl">BAS (food allowance)</span><span class="rv g">'+fmt(bas)+'/mo \u2014 tax-free</span></div><div class="row" style="border-top:1px solid var(--border);padding-top:9px;margin-top:2px;"><span class="rl" style="font-weight:600;color:var(--ink);">Total estimate</span><span class="rv g" style="font-size:14px;">'+fmt(total)+'/mo'+(bahKnown?'':' + BAH')+'</span></div>';document.getElementById('pay-rows').innerHTML=html;document.getElementById('pay-desc').textContent=grade+' \u00b7 '+yos+' yrs \u00b7 '+station;var bw=document.getElementById('pay-barracks-warn');if(bw){var jrG=['E-1','E-2','E-3'];if(jrG.indexOf(grade)!==-1&&P.depcount===0&&living!=='barracks'){bw.textContent='Junior enlisted (E-1\u2013E-3) without dependents are typically required to live in barracks and do not receive BAH. Verify your housing situation with your command.';bw.style.display='';}else{bw.style.display='none';}}const giBah=getBAH('E-5','dep',stKey);const giEl=document.getElementById('gi-bah-rate');if(giEl)giEl.textContent=giBah?fmt(giBah)+'/mo (E-5 w/ dep, '+station+')':'Check DTMO.mil for your area';document.getElementById('bah-desc').textContent=grade+' \u00b7 '+station;const br=document.getElementById('bah-rows');if(living==='barracks'){br.innerHTML='<div class="row"><span class="rl">Living in barracks \u2014 BAH is waived</span><span class="rv dim">n/a</span></div>';}else if(bahKnown){const nd=getBAH(grade,'offbase',0,stKey),wd=getBAH(grade,'offbase',1,stKey);br.innerHTML='<div class="row"><span class="rl">Without dependents</span><span class="rv">'+(nd?fmt(nd):'--')+'</span></div><div class="row"><span class="rl">With dependents</span><span class="rv">'+(wd?fmt(wd):'--')+'</span></div><div class="row"><span class="rl">Your current rate</span><span class="rv g">'+fmt(bah)+'/mo \u2014 tax-free</span></div>';}else{br.innerHTML='<div class="row"><span class="rl">Exact BAH for '+station+'</span><span class="rv dim">Look up at DTMO.mil or ask the AI tab</span></div>';}buildPayTable(grade);}
+function buildUI(){if(!P.grade){var pr=document.getElementById('pay-rows');if(pr)pr.innerHTML='<div class="row"><span class="rl">Set your rank and duty station to see your pay</span><span class="rv dim">--</span></div>';var br0=document.getElementById('bah-rows');if(br0)br0.innerHTML='<div class="row"><span class="rl">Set your rank and duty station to see your BAH</span><span class="rv dim">--</span></div>';buildPayTable('');updateRatesBanner();return;}const{grade,yos,living,station}=P,isO=grade.startsWith('O')||grade.startsWith('W'),bp=getBasePay(grade,yos),stKey=resolveStation(station),bah=getBAH(grade,living,P.depcount,stKey),bas=isO?BAS.officer:BAS.enlisted,bahKnown=bah!==null&&living!=='barracks',total=bp+(bahKnown?bah:0)+bas;document.getElementById('ava').textContent=grade;document.getElementById('h-name').textContent=grade+' \u2014 Marine';document.getElementById('h-meta').textContent=station+(living==='barracks'?' \u00b7 barracks':P.depcount>0?' \u00b7 '+P.depcount+' dependent'+(P.depcount!==1?'s':''):' \u00b7 no dependents');document.getElementById('h-pay').textContent=fmt(total)+(bahKnown?'':'+');document.getElementById('ov-profile-grade').textContent=grade+' · '+yos+' yrs';document.getElementById('ov-profile-station').textContent=station;document.getElementById('ov-profile-deps').textContent=living==='barracks'?'Barracks · no BAH':P.depcount>0?P.depcount+' dependent'+(P.depcount!==1?'s':''):'No dependents';var hLbl=stKey==='okinawa'?'OHA (Overseas Housing Allowance)':'BAH';const html='<div class="row"><span class="rl">Base pay ('+grade+', '+yos+' yrs)</span><span class="rv g">'+fmt(bp)+'/mo</span></div>'+(living==='barracks'?'<div class="row"><span class="rl">'+hLbl+'</span><span class="rv dim">Waived (barracks)</span></div>':bahKnown?'<div class="row"><span class="rl">'+hLbl+' ('+station+')</span><span class="rv g">'+fmt(bah)+'/mo \u2014 tax-free</span></div>':'<div class="row"><span class="rl">'+hLbl+' ('+station+')</span><span class="rv dim">Look up at DTMO.mil</span></div>')+'<div class="row"><span class="rl">BAS (food allowance)</span><span class="rv g">'+fmt(bas)+'/mo \u2014 tax-free</span></div><div class="row" style="border-top:1px solid var(--border);padding-top:9px;margin-top:2px;"><span class="rl" style="font-weight:600;color:var(--ink);">Total estimate</span><span class="rv g" style="font-size:14px;">'+fmt(total)+'/mo'+(bahKnown?'':' + BAH')+'</span></div>';document.getElementById('pay-rows').innerHTML=html;document.getElementById('pay-desc').textContent=grade+' \u00b7 '+yos+' yrs \u00b7 '+station;var bw=document.getElementById('pay-barracks-warn');if(bw){var jrG=['E-1','E-2','E-3'];if(jrG.indexOf(grade)!==-1&&P.depcount===0&&living!=='barracks'){bw.textContent='Junior enlisted (E-1\u2013E-3) without dependents are typically required to live in barracks and do not receive BAH. Verify your housing situation with your command.';bw.style.display='';}else{bw.style.display='none';}}const giBah=getBAH('E-5','offbase',1,stKey);const giEl=document.getElementById('gi-bah-rate');if(giEl)giEl.textContent=giBah?fmt(giBah)+'/mo (E-5 w/ dep, '+station+')':'Check DTMO.mil for your area';document.getElementById('bah-desc').textContent=grade+' \u00b7 '+station;const br=document.getElementById('bah-rows');if(living==='barracks'){br.innerHTML='<div class="row"><span class="rl">Living in barracks \u2014 BAH is waived</span><span class="rv dim">n/a</span></div>';}else if(bahKnown){const nd=getBAH(grade,'offbase',0,stKey),wd=getBAH(grade,'offbase',1,stKey);br.innerHTML='<div class="row"><span class="rl">Without dependents</span><span class="rv">'+(nd?fmt(nd):'--')+'</span></div><div class="row"><span class="rl">With dependents</span><span class="rv">'+(wd?fmt(wd):'--')+'</span></div><div class="row"><span class="rl">Your current rate</span><span class="rv g">'+fmt(bah)+'/mo \u2014 tax-free</span></div><div class="row"><span class="rl" style="font-size:12px;color:var(--ink2);">'+BAH_YEAR+' rates.'+(BAH_YEAR===2027?' If you were already stationed here in 2026 and your rate dropped, you keep the higher 2026 rate (rate protection).':'')+'</span></div>';}else{br.innerHTML='<div class="row"><span class="rl">Exact BAH for '+station+'</span><span class="rv dim">Look up at DTMO.mil or ask the AI tab</span></div>';}buildPayTable(grade);updateRatesBanner();}
+function updateRatesBanner(){var el=document.getElementById('rates-banner');if(el&&BAH_YEAR===2027)el.innerHTML='<strong>2027 BAH rates are in effect.</strong> The 2027 pay raise is still pending in Congress, so base pay and BAS shown are 2026 rates until official tables are published.';}
 function buildPayTable(ug){const grades=['E-1','E-2','E-3','E-4','E-5','E-6','E-7','E-8','E-9','W-1','W-2','W-3','O-1','O-2','O-3','O-4','O-5','O-6'],cols=[0,2,4,6,8];let h='<tr><th>Grade</th>'+cols.map(i=>'<th>'+YOS_IDX[i]+' yrs</th>').join('')+'</tr>';grades.forEach(g=>{const a=PAY[g]||[],hl=(g===ug)?'class="hl"':'';h+='<tr '+hl+'><td>'+g+'</td>'+cols.map(i=>'<td>'+(a[i]?'$'+Math.round(a[i]/100)*100/1000+'k':'--')+'</td>').join('')+'</tr>';});document.getElementById('pay-table').innerHTML=h;}
 
 function buildSidebar(){
@@ -1889,7 +1910,7 @@ function updateSidebarProfile(){
     var stk=resolveStation(P.station);
     var bah2=getBAH(P.grade,P.living,P.depcount,stk);
     var bas2=P.grade.startsWith('O')||P.grade.startsWith('W')?BAS.officer:BAS.enlisted;
-    sp.textContent=fmt(bp2+(bah2||0)+bas2);
+    sp.textContent=P.grade?fmt(bp2+(bah2||0)+bas2):'--';
   }
 }
 function openProfileModal(){
